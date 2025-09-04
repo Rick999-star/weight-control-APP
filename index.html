@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>体重管理アプリ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>体重管理アプリ</h1>
+    </header>
+
+    <main>
+        <section class="input-form">
+            <h2>データ入力</h2>
+            <form id="weightForm">
+                <div class="form-group">
+                    <label for="date">日付:</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="weight">体重 (kg):</label>
+                    <input type="number" id="weight" step="0.1" required>
+                </div>
+                <button type="submit">記録する</button>
+            </form>
+        </section>
+
+        <section class="chart-container">
+            <h2>体重の推移</h2>
+            <canvas id="weightChart"></canvas>
+        </section>
+
+        <section class="data-list">
+            <h2>記録一覧</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>日付</th>
+                        <th>体重 (kg)</th>
+                        <th>削除</th>
+                    </tr>
+                </thead>
+                <tbody id="recordList">
+                    <!-- データはJavaScriptでここに追加されます -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Chart.jsライブラリの読み込み -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- 自作のJavaScriptファイルの読み込み -->
+    <script src="script.js"></script>
+</body>
+</html>
